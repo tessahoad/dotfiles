@@ -1,5 +1,5 @@
 {
-  "description": "Add an intent-clarification instruction to every user prompt.",
+  "description": "Intent clarification on every prompt; delegate test runs to keep logs out of context.",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -7,6 +7,17 @@
           {
             "type": "command",
             "command": "printf '%s\\n' \"Before you answer, tell me what you need to know to answer well, and point out any assumptions you'd otherwise make.\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.codex/hooks/delegate-tests.py codex"
           }
         ]
       }

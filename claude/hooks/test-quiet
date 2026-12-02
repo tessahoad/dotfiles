@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Run a test command, keep the full log on disk, print a short summary only.
+# Usage: test-quiet <command...>
+log=$(mktemp "${TMPDIR:-/tmp}/test-quiet.XXXXXX")
+bash -c "$*" >"$log" 2>&1
+code=$?
+total=$(wc -l <"$log" | tr -d ' ')
+if [ $code -eq 0 ]; then echo "RESULT: PASS (exit 0, $total log lines)"; else echo "RESULT: FAIL (exit $code, $total log lines)"; fi
+echo "--- key lines ---"
+grep -E -i -m 25 '(^|\s)(FAIL|FAILED|ERROR|✗|✕|AssertionError|panic:|Traceback|[0-9]+ (passed|failed))' "$log" | cut -c1-200
+echo "--- last 5 lines ---"
+tail -5 "$log" | cut -c1-200
+echo "Full log: $log"
+exit $code

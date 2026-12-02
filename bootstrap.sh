@@ -50,6 +50,7 @@ CLAUDE_DIRS=(
     "claude/CLAUDE.md"
     "claude/claude-notify.sh"
     "claude/agents"
+    "claude/hooks"
 )
 
 CLAUDE_SKILLS=(
@@ -59,6 +60,7 @@ CLAUDE_SKILLS=(
 CODEX_DIRS=(
     "codex/hooks.json"
     "codex/AGENTS.md"
+    "claude/hooks"
 )
 
 CODEX_SKILLS=(
@@ -168,6 +170,7 @@ do
     create-links-for-files-at-path $HOME/bin $binDir
 done
 
+create-link $HOME/bin claude/hooks/test-quiet
 
 create-links-for-files-at-path ~/Developer/tessahoad     git/home-config
 create-links-for-files-at-path ~/Developer/recommenders  git/elsevier-config

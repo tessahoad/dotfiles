@@ -47,6 +47,15 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/delegate-tests.py claude"
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",

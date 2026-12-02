@@ -8,4 +8,6 @@ root: ~/Developer
 
 windows:
   - repos:
-      - clear && repos-update; echo; echo "Done. Press enter to close this window."; read
+      - clear && repos-update; echo; echo Done.
+  - brew:
+      - clear && brew update && brew upgrade --greedy --yes; echo; echo Done.

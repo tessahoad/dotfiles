@@ -5,7 +5,7 @@
 
 # Bring one git checkout up to date: fetch, then fast-forward if the tree is clean.
 # Never merges or rebases; repos that need attention are reported instead.
-function repo-update() {
+function _repo-pull() {
     local repo=$1 name=${1#$HOME/Developer/}
     local green=$'\e[0;32m' red=$'\e[0;31m' yellow=$'\e[0;33m' none=$'\e[0m'
     local branch before after
@@ -44,6 +44,22 @@ function repo-update() {
         printf "${green}↑${none} %-60s %s +%s commits\n" "$name" "$branch" \
             "$(git -C "$repo" rev-list --count "$before..$after")"
     fi
+}
+
+# Create the CodeGraph index for a checkout, or sync it if it already exists. Silent unless it fails.
+function _repo-codegraph() {
+    local repo=$1 name=${1#$HOME/Developer/}
+    local red=$'\e[0;31m' none=$'\e[0m'
+    local -a cmd=(sync --quiet)
+
+    [[ -d "$repo/.codegraph" ]] || cmd=(init --yes)
+    codegraph "${cmd[@]}" "$repo" >/dev/null 2>&1 || printf "${red}✘${none} %-60s codegraph %s failed\n" "$name" "${cmd[1]}"
+}
+
+# Pull a checkout, then bring its CodeGraph index up to date
+function repo-update() {
+    _repo-pull "$1"
+    _repo-codegraph "$1"
 }
 
 # Update every git checkout under ~/Developer (or the given roots), 8 at a time

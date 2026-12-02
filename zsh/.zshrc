@@ -2106,8 +2106,6 @@ function active-directory-service-user-info() {
 # ==============================================================================
 
 function rr-quality-metrics() {
-    aws-recs-login live > /dev/null
-
     latestRun=$(aws s3 ls s3://com-elsevier-recs-live-reviewers/quality-metrics/metrics/demographic-parities/gender/selection-rates/ \
         | tail -n 1 \
         | gsed -r 's/.* PRE (.+)\/$/\1/')
@@ -2173,7 +2171,6 @@ function rr-lambda-performance() {
     fi
 
     local recsEnv="${1}"
-    aws-recs-login $recsEnv > /dev/null
 
     # Pull out manuscript ID, stage, and duration from the logs
     # Ignore JDBCService initialisation because there is no manuscript ID associated to group by
@@ -2219,8 +2216,6 @@ compdef "_arguments \
     rr-lambda-performance
 
 function rr-error-queue-depth-live() {
-    aws-recs-login live > /dev/null
-
     aws sqs get-queue-attributes \
         --queue-url https://sqs.us-east-1.amazonaws.com/$SECRET_ACC_RECS_PROD/recs_rev_recommender_lambda_errors_dlq \
         --attribute-names All \
@@ -2234,7 +2229,6 @@ function rr-lambda-iterator-age() {
     fi
 
     local recsEnv="${1}"
-    aws-recs-login $recsEnv > /dev/null
 
     echo 'Iterator age at' $(date --iso-8601=seconds)
     echo
@@ -2260,7 +2254,6 @@ function rr-data-pump-lambda-submitted-manuscripts() {
     fi
 
     local recsEnv="${1}"
-    aws-recs-login $recsEnv > /dev/null
 
     local KINESIS_STREAM_NAME="recs-reviewers-submitted-manuscripts-stream-${recsEnv}"
 
@@ -2285,7 +2278,6 @@ function rr-recent-recommendations() {
     fi
 
     local recsEnv="${1}"
-    aws-recs-login $recsEnv > /dev/null
 
     awslogs get --no-group --no-stream --timestamp "/aws/lambda/recs-reviewers-recommender-lambda-${recsEnv}" -f 'ManuscriptService' \
         | gsed -r 's/.* Manuscript id: (.+)$/\1/g' \
@@ -2294,6 +2286,30 @@ function rr-recent-recommendations() {
 compdef "_arguments \
     '1:environment arg:(dev staging live)'" \
     rr-recent-recommendations
+
+function rr-lambda-search-logs() {
+    if [[ $# -lt 2 || $# -gt 3 ]]; then
+        echo "Usage: rr-lambda-search-logs (dev|staging|live) <filter-pattern> [hours-ago]"
+        return 1
+    fi
+
+    local recsEnv="${1}"
+    local filterPattern="${2}"
+    local hoursAgo="${3:-72}"
+
+    aws logs filter-log-events \
+        --region us-east-1 \
+        --log-group-name /aws/lambda/recs-reviewers-recommender-lambda-${recsEnv} \
+        --filter-pattern "\"${filterPattern}\"" \
+        --start-time $(($(date -d "${hoursAgo} hours ago" +%s) * 1000)) \
+        --query 'events[].[timestamp,logStreamName,message]' \
+        --output text
+}
+compdef "_arguments \
+    '1:environment arg:(dev staging live)' \
+    '2:filter pattern arg: ' \
+    '3:hours ago arg: '" \
+    rr-lambda-search-logs
 
 function rr-lambda-invocations() {
     if [[ $# -lt 1 || $# -gt 2 ]]; then
@@ -2304,7 +2320,6 @@ function rr-lambda-invocations() {
     local recsEnv="${1}"
     local outputMode="${2:-console}"
     echo "Writing to: ${outputMode}"
-    aws-recs-login $recsEnv > /dev/null
 
     lambdas=(
         recs-rev-reviewers-data-pump-lambda-${recsEnv}
@@ -2379,7 +2394,6 @@ function rr-lambda-backlog() {
     local backlogImageFilename=backlog.png
 
     local recsEnv="${1}"
-    aws-recs-login $recsEnv > /dev/null
 
     _lambda-invocations recs-rev-manuscripts-data-pump-lambda-${recsEnv} > ${pumpDataFilename}
     _lambda-invocations recs-reviewers-recommender-lambda-${recsEnv}     > ${lambdaDataFilename}

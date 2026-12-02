@@ -3,6 +3,8 @@
 ################################################################################
 
 tap "harelba/q"
+tap "coralogix/tap"
+tap "warrensbox/tap"
 
 ################################################################################
 # Applications
@@ -14,9 +16,14 @@ cask "temurin@11"                               # temurin jdk 11 LTS
 cask "temurin@17"                               # temurin jdk 17 LTS
 cask "temurin@21"                               # temurin jdk 21 LTS
 
+# Browsers
+cask "firefox"                                  # Mozilla Firefox
+cask "google-chrome"                            # Google Chrome
+
 # Basics
 cask "beyond-compare"                           # Compare files and folders
 cask "insomnia"                                 # REST API and GraphQL Client
+cask "intellij-idea"                            # JetBrains Java IDE
 cask "iterm2"                                   # Terminal emulator as alternative to Apple's Terminal app
 
 # Database Clients
@@ -112,12 +119,13 @@ brew "uv"                                       # Extremely fast Python package 
 # AWS
 brew "awscli"                                   # Official Amazon AWS command-line interface
 brew "awscurl"                                  # Curl-like simplicity to access AWS resources
+brew "granted"                                  # Easiest way to access your cloud
 brew "awslogs"                                  # Command line tool to read AWS CloudWatch logs
 brew "s4cmd"                                    # Super S3 command-line tool for advanced users
 
 tap "hashicorp/tap"
 brew "hashicorp/tap/terraform"                  # Tool to build, change, and version infrastructure
-# brew "tfenv"                                    # Terraform version manager inspired by rbenv
+brew "warrensbox/tap/tfenv"                     # Terraform version manager inspired by rbenv
 tap "terraform-linters/tap"
 cask "terraform-linters/tap/tflint"             # Terraform linter focused on possible errors and best practices
 
@@ -129,6 +137,7 @@ brew "helm"                                     # Kubernetes package manager
 brew "kubernetes-cli"                           # Kubernetes command-line interface
 brew "kubectl"                                  # k8s cli
 brew "stern"                                    # Tail multiple k8s pods
+brew "podman-compose"                           # Alternative to docker-compose using podman
 brew "lazydocker"                               # The lazier way to manage everything docker
 
 tap "theurichde/go-aws-sso"
@@ -138,8 +147,11 @@ tap 'derailed/k9s'
 brew "derailed/k9s/k9s"                         # Kubernetes CLI To Manage Your Clusters In Style!
 
 # Kafka
-brew "kafkacat"                                 # Generic command-line non-JVM Apache Kafka producer and consumer
 brew "kcat"                                     # Generic command-line non-JVM Apache Kafka producer and consumer
+
+# Observability
+brew "coralogix/tap/cx"                         # Coralogix CLI
+brew "newrelic-cli"                             # New Relic CLI
 
 # SonarScanner for SonarQube
 brew "sonar-scanner"                            # Launcher to analyze a project with SonarQube
@@ -152,9 +164,11 @@ brew "yarn"                                     # JavaScript package manager
 
 # Databases
 brew "postgresql@14"                            # Object-relational database system
+brew "valkey"                                   # High-performance key/value datastore (Redis fork)
 brew "cypher-shell"                             # Neo4j command line shell
 
 # Development tooling
 brew "go"                                       # Go programming language
 brew "slackdump"                                # Archive Slack data to local files
+brew "structurizr-cli"                          # Structurizr CLI
 brew "structurizr"                              # Structurizr CLI for architecture diagrams

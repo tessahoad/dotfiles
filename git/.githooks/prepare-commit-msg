@@ -6,7 +6,7 @@ src=$2
 sha1=$3
 
 trunkRegex="^(main|master)*$"
-validBranchRegex="^.*((SDPR)-[0-9]+).*"
+validBranchRegex="^([^/]+/)?([a-z][a-z0-9]+-[0-9]+)"
 
 if [[ -n "$src" ]]; then
     # Accept the standard Git message for the following actions:
@@ -22,7 +22,7 @@ else
         # Committing on trunk
         true
     elif [[ "${branchName}" =~ $validBranchRegex ]]; then
-        jiraTicket="${BASH_REMATCH[1]}"
+        jiraTicket="${BASH_REMATCH[2]}"
         originalContent=$(cat "$msgFile")
         echo "${jiraTicket} " | tr '[:lower:]' '[:upper:]' > "$msgFile"
         echo "$originalContent" >> "$msgFile"

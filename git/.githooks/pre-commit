@@ -6,10 +6,10 @@ COLOR_NONE='\033[0m'
 branchName="$(git branch --show-current)"
 
 trunkRegex="^(main|master)*$"
-validBranchRegex="^(sdpr)-[0-9]+[a-z0-9.-]*$"
+validBranchRegex="^([^/]+/)?[a-z][a-z0-9]+-[0-9]+[a-z0-9.-]*$"
 
 if [[ "${branchName}" =~ $trunkRegex ]]; then
     printf "${COLOR_RED}WARNING: Committing directly to '%s' instead of a branch${COLOR_NONE}\n" "${branchName}"
-elif [[ ! "${branchName}" =~ $validBranchRegex ]]; then
+elif ! shopt -s nocasematch; [[ ! "${branchName}" =~ $validBranchRegex ]]; then
     printf "${COLOR_RED}WARNING: Branch name '%s' does not match expected format${COLOR_NONE}\n" "${branchName}"
 fi
